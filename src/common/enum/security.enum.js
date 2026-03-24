@@ -3,8 +3,7 @@ export const hashApproachEnum = {
     argon2:"argon2",
 }
 
-
-export const RoleEnum = {
-    Admin:"System",
-    User:"User"
+export const TypeTokenEnum = {
+    Access: 0,
+    Refresh: 1
 }

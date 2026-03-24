@@ -19,8 +19,6 @@ export const encryption = async (text) => {
   let encryptedData = cipher.update(text, "utf-8", "hex");
   encryptedData += cipher.final("hex");
 
-  console.log({ encryptedData });
-
   return `${iv.toString("hex")}:${encryptedData}`;
 };
 

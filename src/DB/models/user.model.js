@@ -24,6 +24,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    oldPasswords: [String],
     DOB: Date,
     gender: {
       type: String,
@@ -41,6 +42,15 @@ const userSchema = new mongoose.Schema(
       enum: Object.values(RoleEnum),
       default: RoleEnum.User,
     },
+    phone: {
+      type: String,
+      required: true,
+    },
+    profilePicture: {
+      type: String,
+    },
+    profileCoverImage: [String],
+    changeCredentialTime: Date,
   },
   {
     collection: "Route_Users",
@@ -57,10 +67,10 @@ userSchema
   .set(function (values) {
     const [firstName, lastName] = values.split(" ");
     this.set({ firstName, lastName });
-  }).get(function () {
+  })
+  .get(function () {
     return this.firstName + " " + this.lastName;
   });
-
 
 export const UserModel =
   mongoose.models.User || mongoose.model("User", userSchema);

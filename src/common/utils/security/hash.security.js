@@ -7,7 +7,7 @@ export const generateHash = async ({
   plainText,
   salt = SALT_ROUND,
   minor = "b",
-  approach = hashApproachEnum.bcrypt,
+  approach = hashApproachEnum.argon2,
 } = {}) => {
   let cipherText;
 
@@ -28,7 +28,7 @@ export const generateHash = async ({
 export const compareHash = async ({
   plainText,
   cipherText,
-  approach = hashApproachEnum.bcrypt,
+  approach = hashApproachEnum.argon2,
 } = {}) => {
   let matchCompare = false;
 
